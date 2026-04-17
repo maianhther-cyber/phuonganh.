@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fleur Royale — Bộ Sưu Tập</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@100;200;300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{ --pink:#F8E8EC; --pink-soft:#F3DADF;--pink-accent:#D88C9A; --pink-strong:#C06C84;--text:#2A2224;--muted:#8C7A80;}
+body{background:var(--pink);color:var(--text);}
+.cursor{width:8px;height:8px;background:var(--gold);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;mix-blend-mode:difference;}
+.cursor-ring{width:32px;height:32px;border:1px solid var(--gold);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:transform .15s ease,width .3s,height .3s;opacity:.6;}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.5rem 4rem;display:flex;align-items:center;justify-content:space-between;background:rgba(248,232,236,.95);border-bottom:1px solid rgba(0,0,0,.05);}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;text-decoration:none;}
+.logo span{font-style:italic;color:var(--cream);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{font-family:'Josefin Sans',sans-serif;font-size:.7rem;font-weight:200;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);text-decoration:none;opacity:1;transition:opacity .3s,color .3s;position:relative;padding-bottom:4px;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;right:100%;height:1px;background:var(--gold);transition:right .3s ease;}
+.nav-links a:hover,.nav-links a.active{opacity:1;color:var(--gold);}
+.nav-links a:hover::after,.nav-links a.active::after{right:0;}
+.nav-cta{font-family:'Josefin Sans',sans-serif;font-size:.65rem;font-weight:300;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-decoration:none;border:1px solid rgba(201,169,110,.5);padding:.6rem 1.4rem;transition:all .3s;}
+.nav-cta:hover{background:var(--gold);color:var(--dark);}
+
+.page-hero{padding:12rem 4rem 5rem;text-align:center;position:relative;overflow:hidden;}
+.page-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 40%,rgba(139,26,42,.08),transparent 70%),var(--dark);}
+.page-hero-tag{font-family:'Josefin Sans',sans-serif;font-size:.6rem;font-weight:100;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:1.5rem;}
+.page-hero-title{font-size:clamp(3rem,6vw,5.5rem);font-weight:400;line-height:1;color:var(--text);margin-bottom:1.5rem;}
+.page-hero-title em{font-style:italic;color:var(--gold);}
+.page-hero-sub{font-size:1.1rem;font-style:italic;color:var(--muted);max-width:520px;margin:0 auto;line-height:1.8;}
+.page-hero-line{width:50px;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);margin:2rem auto;}
+
+/* CATEGORY TABS */
+.tabs{padding:0 4rem 4rem;display:flex;justify-content:center;gap:0;border-bottom:none;}
+.tab-btn{font-family:'Josefin Sans',sans-serif;font-size:.6rem;font-weight:200;letter-spacing:.2em;text-transform:uppercase;color:rgba(250,246,239,.4);background:none;border:1px solid rgba(201,169,110,.15);padding:.7rem 1.8rem;cursor:pointer;transition:all .3s;margin-right:-1px;}
+.tab-btn:hover,.tab-btn.active{color:var(--gold);background:rgba(201,169,110,.07);border-color:rgba(201,169,110,.5);z-index:1;position:relative;}
+
+/* FEATURED BANNER */
+.featured-banner{padding:0 4rem 4rem;}
+.featured-inner{max-width:1300px;margin:0 auto;position:relative;overflow:hidden;aspect-ratio:2.8;background:var(--dark3);cursor:pointer;}
+.featured-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20rem;opacity:.05;}
+.featured-gradient{position:absolute;inset:0;background:linear-gradient(to right,rgba(26,20,16,.95) 0%,rgba(26,20,16,.4) 60%,rgba(26,20,16,.1) 100%);}
+.featured-content{position:absolute;top:50%;left:6rem;transform:translateY(-50%);}
+.featured-label{font-family:'Josefin Sans',sans-serif;font-size:.55rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:1rem;}
+.featured-title{font-size:clamp(2.5rem,4vw,4rem);font-weight:300;color:var(--cream);line-height:1;margin-bottom:.5rem;}
+.featured-title em{font-style:italic;color:var(--gold);}
+.featured-price{font-family:'Josefin Sans',sans-serif;font-size:.8rem;font-weight:200;letter-spacing:.15em;color:rgba(250,246,239,.5);margin-bottom:2rem;display:block;}
+.btn-gold{display:inline-block;font-family:'Josefin Sans',sans-serif;font-size:.62rem;font-weight:300;letter-spacing:.25em;text-transform:uppercase;color:var(--dark);background:var(--gold);padding:.9rem 2.5rem;text-decoration:none;transition:all .3s;}
+.btn-gold:hover{background:var(--gold-light);}
+.featured-badge{position:absolute;top:2rem;right:2rem;font-family:'Josefin Sans',sans-serif;font-size:.5rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cream);background:var(--accent);padding:.5rem 1rem;}
+
+/* PRODUCT GRID */
+.products{padding:0 4rem 8rem;}
+.products-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;}
+.product-card{cursor:pointer;}
+.product-img{position:relative;aspect-ratio:.85;overflow:hidden;background:var(--pink-soft);margin-bottom:1.5rem;}
+.product-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:6rem;opacity:.07;transition:opacity .4s,transform .6s;}
+.product-card:hover .product-art{opacity:.18;transform:scale(1.08);}
+.product-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,20,16,.85) 0%,transparent 50%);}
+.product-quick{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(10px);font-family:'Josefin Sans',sans-serif;font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;color:var(--dark);background:var(--gold);padding:.6rem 1.5rem;white-space:nowrap;opacity:0;transition:all .3s;}
+.product-card:hover .product-quick{opacity:1;transform:translateX(-50%) translateY(0);}
+.product-tag{font-family:'Josefin Sans',sans-serif;font-size:.52rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.4rem;}
+.product-name{font-size:1.5rem;font-weight:400;color:var(--text);margin-bottom:.3rem;}
+.product-name em{font-style:italic;color:var(--gold);}
+.product-desc{font-family:'Josefin Sans',sans-serif;font-size:.68rem;font-weight:100;line-height:1.8;color:rgba(250,246,239,.45);margin-bottom:.8rem;}
+.product-footer{display:flex;align-items:center;justify-content:space-between;}
+.product-price{font-family:'Josefin Sans',sans-serif;font-size:.8rem;font-weight:200;letter-spacing:.1em;color:var(--black);}
+.product-order{font-family:'Josefin Sans',sans-serif;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,169,110,.3);padding-bottom:2px;transition:border-color .3s;}
+.product-order:hover{border-color:var(--gold);}
+.product-photo{
+  width: 80%;
+  height: 80%;
+  object-fit: cover;
+  display: block;
+  margin: auto;
+}
+/* NEW BADGE */
+.badge-new{position:absolute;top:1rem;left:1rem;font-family:'Josefin Sans',sans-serif;font-size:.45rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dark);background:var(--gold);padding:.3rem .7rem;z-index:2;}
+.badge-ltd{position:absolute;top:1rem;left:1rem;font-family:'Josefin Sans',sans-serif;font-size:.45rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cream);background:var(--accent);padding:.3rem .7rem;z-index:2;}
+
+footer{background:var(--dark);padding:3rem 4rem;border-top:1px solid rgba(201,169,110,.1);display:flex;align-items:center;justify-content:space-between;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:300;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;}
+.footer-copy{font-family:'Josefin Sans',sans-serif;font-size:.55rem;font-weight:100;letter-spacing:.2em;color:var(--muted);}
+.footer-social{display:flex;gap:1.5rem;}
+.footer-social a{font-family:'Josefin Sans',sans-serif;font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s;}
+.footer-social a:hover{color:var(--gold);}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.1s;}.reveal-delay-2{transition-delay:.2s;}.reveal-delay-3{transition-delay:.3s;}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<nav>
+  <a href="index.html" class="logo">Fleur <span>Royale</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Trang Chủ</a></li>
+    <li><a href="hoa-12-thang.html">Hoa 12 Tháng</a></li>
+    <li><a href="bo-suu-tap.html" class="active">Bộ Sưu Tập</a></li>
+    <li><a href="nghe-thuat.html">Nghệ Thuật</a></li>
+    <li><a href="lien-he.html">Liên Hệ</a></li>
+  </ul>
+  <a href="lien-he.html" class="nav-cta">Đặt Hoa Ngay</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <span class="page-hero-tag">✦ Tuyển Chọn Tinh Tế ✦</span>
+  <h1 class="page-hero-title">Bộ Sưu Tập <em>Đặc Biệt</em></h1>
+  <div class="page-hero-line"></div>
+  <p class="page-hero-sub">Từ hoa hồng hoàng đế đến lan đen huyền bí — mỗi tác phẩm là một tuyên ngôn về vẻ đẹp và đẳng cấp không thể nhầm lẫn.</p>
+</div>
+
+<div class="tabs reveal">
+  <button class="tab-btn active" onclick="switchTab('all',this)">Tất Cả</button>
+  <button class="tab-btn" onclick="switchTab('wedding',this)">Hoa Cưới</button>
+  <button class="tab-btn" onclick="switchTab('gift',this)">Quà Tặng</button>
+  <button class="tab-btn" onclick="switchTab('event',this)">Sự Kiện</button>
+  <button class="tab-btn" onclick="switchTab('seasonal',this)">Theo Mùa</button>
+</div>
+
+<!-- FEATURED -->
+<div class="featured-banner reveal">
+  <div class="featured-inner" onclick="window.location='lien-he.html'">
+    <img src="https://i.pinimg.com/736x/ac/ca/82/acca82efebf2f816a500b2dc1a641957.jpg" class="product-photo">
+    <div class="featured-gradient"></div>
+    <div class="featured-content">
+      <span class="featured-label">✦ Collection Signature 2025 ✦</span>
+      <h2 class="featured-title">Rose<br><em>Imperiale</em></h2>
+      <span class="featured-price">Từ 2,800,000 VND · Giới Hạn 20 Bó / Tuần</span>
+      <a href="lien-he.html" class="btn-gold">Đặt Ngay</a>
+    </div>
+    <div class="featured-badge">Bestseller</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products">
+  <div class="products-grid">
+
+    <div class="product-card reveal" data-cat="wedding">
+      <div class="product-img">
+         <img src="https://i.pinimg.com/736x/4a/ca/99/4aca99abc9c6b624cde3cb60d3325f9a.jpg" class="product-photo">
+        <div class="product-overlay"></div>
+        <div class="badge-new">Mới</div>
+        <div class="product-quick">Đặt Hàng →</div>
+      </div>
+      <span class="product-tag">Bridal Collection</span>
+      <div class="product-name">Bó Cưới <em>Élégance</em></div>
+      <p class="product-desc">Sự kết hợp hoàn hảo của hoa hồng trắng David Austin, linh lan và mẫu đơn — dành riêng cho ngày trọng đại nhất.</p>
+      <div class="product-footer">
+        <span class="product-price">từ 4,500,000 VND</span>
+        <a href="lien-he.html" class="product-order">Đặt hàng</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-1" data-cat="gift">
+      <div class="product-img">
+        <img src="https://i.pinimg.com/1200x/ee/ce/29/eece29144c5f84f6d35b915818d3f8cf.jpg" class="product-photo">
+        <div class="product-overlay"></div>
+        <div class="badge-ltd">Limited</div>
+        <div class="product-quick">Đặt Hàng →</div>
+      </div>
+      <span class="product-tag">Orchid Prestige</span>
+      <div class="product-name">Orchid <em>Noir</em></div>
+      <p class="product-desc">Lan đen huyền bí từ vườn ươm Indonesia — loài hoa hiếm gặp nhất thế giới, mỗi tuần chỉ có 5 bộ.</p>
+      <div class="product-footer">
+        <span class="product-price">từ 3,200,000 VND</span>
+        <a href="lien-he.html" class="product-order">Đặt hàng</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-2" data-cat="gift">
+      <div class="product-img">
+         <img src="https://i.pinimg.com/736x/71/1a/29/711a299cd16f2eb330ede1b7667122ef.jpg" class="product-photo">
+        <div class="product-overlay"></div>
+        <div class="product-quick">Đặt Hàng →</div>
+      </div>
+      <span class="product-tag">Gift Box Luxury</span>
+      <div class="product-name">Opulence <em>Éternelle</em></div>
+      <p class="product-desc">Hộp quà cao cấp 50 đoá hoa hồng Ecuadorian trong hộp đen nhung — quà tặng dành cho những người xứng đáng với điều tốt nhất.</p>
+      <div class="product-footer">
+        <span class="product-price">từ 5,200,000 VND</span>
+        <a href="lien-he.html" class="product-order">Đặt hàng</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-cat="seasonal">
+      <div class="product-img">
+         <img src="https://i.pinimg.com/1200x/80/de/64/80de6450f4bcf90d2509bb6898c79095.jpg" class="product-photo">
+        <div class="product-overlay"></div>
+        <div class="badge-new">Xuân 2025</div>
+        <div class="product-quick">Đặt Hàng →</div>
+      </div>
+      <span class="product-tag">Seasonal Spring</span>
+      <div class="product-name">Tulipe <em>Royale</em></div>
+      <p class="product-desc">Tulip Parrot đa sắc từ Hà Lan — giống hoa quý tộc với cánh hoa xoăn như lông vũ, chỉ có vào mùa xuân.</p>
+      <div class="product-footer">
+        <span class="product-price">từ 1,800,000 VND</span>
+        <a href="lien-he.html" class="product-order">Đặt hàng</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-1" data-cat="event">
+      <div class="product-img">
+         <img src="https://i.pinimg.com/736x/99/f5/8b/99f58b3dd420584893d11c297ba1fd1b.jpg" class="product-photo">
+        <div class="product-overlay"></div>
+        <div class="product-quick">Đặt Hàng →</div>
+      </div>
+      <span class="product-tag">Corporate & Event</span>
+      <div class="product-name">Bouquet <em>Soleil</em></div>
+      <p class="product-desc">Bó hoa lớn cho sự kiện doanh nghiệp, khánh thành văn phòng và lễ trao giải — sang trọng, chuyên nghiệp và ấn tượng.</p>
+      <div class="product-footer">
+        <span class="product-price">từ 1,200,000 VND</span>
+        <a href="lien-he.html" class="product-order">Đặt hàng</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-2" data-cat="gift">
+      <div class="product-img">
+         <img src="https://i.pinimg.com/736x/43/2a/70/432a70a21e06c4e8ed2ae37d5dba46cc.jpg" class="product-photo">
+        <div class="product-overlay"></div>
+        <div class="badge-ltd">Độc Quyền</div>
+        <div class="product-quick">Đặt Hàng →</div>
+      </div>
+      <span class="product-tag">Subscription Monthly</span>
+      <div class="product-name">Abonnement <em>d'Or</em></div>
+      <p class="product-desc">Dịch vụ thuê bao hoa theo tháng — mỗi tuần một bó hoa tươi mới được thiết kế riêng, giao tận nhà hoặc văn phòng.</p>
+      <div class="product-footer">
+        <span class="product-price">6,000,000 VND / tháng</span>
+        <a href="lien-he.html" class="product-order">Đăng ký</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Fleur Royale</div>
+  <div class="footer-copy">© 2025 Fleur Royale · Nghệ Thuật Từ Hoa</div>
+  <div class="footer-social">
+    <a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Pinterest</a><a href="#">Zalo</a>
+  </div>
+</footer>
+
+<script>
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.transform=`translate(${mx-4}px,${my-4}px)`;});
+(function anim(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.transform=`translate(${rx-16}px,${ry-16}px)`;requestAnimationFrame(anim);})();
+document.querySelectorAll('a,button').forEach(el=>{el.addEventListener('mouseenter',()=>{ring.style.width='48px';ring.style.height='48px';});el.addEventListener('mouseleave',()=>{ring.style.width='32px';ring.style.height='32px';});});
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+
+function switchTab(cat,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.product-card').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none';
+  });
+}
+</script>
+</body>
+</html>
